@@ -174,7 +174,7 @@ local function get_jdtls_jvm_args()
   return unpack(args)
 end
 
-local root_markers1 = {
+local jdtls_root_markers1 = {
   -- Multi-module projects
   'mvnw', -- Maven
   'gradlew', -- Gradle
@@ -186,21 +186,19 @@ local root_markers1 = {
   -- actual parent pom.xml so propagating all the way to root git directory is fine
   '.git',
 }
-local root_markers2 = {
+local jdtls_root_markers2 = {
   -- Single-module projects
   'build.xml', -- Ant
   'pom.xml', -- Maven
   'build.gradle', -- Gradle
   'build.gradle.kts', -- Gradle
 }
-local root_markers3 = {
+local jdtls_root_markers3 = {
   -- Barebone projects
   'src',
 }
 
 vim.lsp.config('jdtls', {
-  ---@param dispatchers? vim.lsp.rpc.Dispatchers
-  ---@param config vim.lsp.ClientConfig
   cmd = function(dispatchers, config)
     local workspace_dir = get_jdtls_workspace_dir()
     local data_dir = workspace_dir
@@ -223,20 +221,20 @@ vim.lsp.config('jdtls', {
     })
   end,
   filetypes = { 'java' },
-  root_markers = vim.fn.has('nvim-0.11.3') == 1 and { root_markers1, root_markers2, root_markers3 }
-    or vim.list_extend(root_markers1, root_markers2, root_markers3),
+  root_markers = vim.fn.has('nvim-0.11.3') == 1 and { jdtls_root_markers1, jdtls_root_markers2, jdtls_root_markers3 }
+    or vim.list_extend(jdtls_root_markers1, jdtls_root_markers2, jdtls_root_markers3),
   init_options = {},
 })
 vim.lsp.enable("jdtls")
 
 -- lua_ls lsp settings
---
-local root_markers1 = {
+
+local lua_root_markers1 = {
   '.emmyrc.json',
   '.luarc.json',
   '.luarc.jsonc',
 }
-local root_markers2 = {
+local lua_root_markers2 = {
   '.luacheckrc',
   '.stylua.toml',
   'stylua.toml',
@@ -247,8 +245,8 @@ local root_markers2 = {
 vim.lsp.config('lua_ls', {
   cmd = { 'lua-language-server' },
   filetypes = { 'lua' },
-  root_markers = vim.fn.has('nvim-0.11.3') == 1 and { root_markers1, root_markers2, { '.git' } }
-    or vim.list_extend(vim.list_extend(root_markers1, root_markers2), { '.git' }),
+  root_markers = vim.fn.has('nvim-0.11.3') == 1 and { lua_root_markers1, lua_root_markers2, { '.git' } }
+    or vim.list_extend(vim.list_extend(lua_root_markers1, lua_root_markers2), { '.git' }),
   settings = {
     Lua = {
       codeLens = { enable = true },
