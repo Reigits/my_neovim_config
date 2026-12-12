@@ -289,3 +289,12 @@ vim.lsp.config('nixd',{
   root_markers = { 'flake.nix', '.git' },
 })
 vim.lsp.enable('nixd')
+
+-- haskell lsp setting
+
+vim.lsp.config("hls", {
+  cmd = { 'haskell-language-server-wrapper', '--lsp' },
+  filetypes = { 'haskell', 'lhaskell' },
+  root_markers = { 'hie.yaml', 'stack.yaml', 'cabal.project', '*.cabal', 'package.yaml' },
+})
+vim.lsp.enable("hls")
