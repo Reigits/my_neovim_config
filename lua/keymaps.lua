@@ -59,7 +59,7 @@ vim.keymap.set({ 'n' }, '<leader>c', function()
     elseif file_extension == "dart" then
         cmd = "clear && dart run " .. file_name_and_directory
     elseif file_extension == "hs" then
-        cmd = "clear && ghc --make " .. file_name_and_directory .. " && " .. file_name_no_extension_and_directory
+        cmd = "ghc --make " .. file_name_and_directory .. " && clear && " .. file_name_no_extension_and_directory
     else
         vim.notify('unknown file type!', vim.log.levels.WARN)
         return
